@@ -3,12 +3,34 @@
  */
 package org.example;
 
-public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+import ch.qos.logback.access.jetty.RequestLogImpl;
+import org.eclipse.jetty.server.Handler;
+import org.eclipse.jetty.server.Request;
+import org.eclipse.jetty.server.Response;
+import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.util.Callback;
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+public class App {
+    public static void main(String[] args) throws Exception {
+        var server = new Server(8080);
+        var requestLog = new RequestLogImpl();
+        requestLog.setResource("/logback-access.xml");
+        server.setRequestLog(requestLog);
+
+        server.setHandler(new Handler.Abstract() {
+
+            @Override
+            public boolean handle(Request request, Response response, Callback callback) {
+                response.setStatus(200);
+                response.getHeaders().add("Content-Type", "text/plain");
+                response.write(true, UTF_8.encode("hello, world"), callback);
+                return true;
+            }
+        });
+
+        server.start();
+        server.join();
     }
 }

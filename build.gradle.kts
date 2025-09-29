@@ -18,6 +18,13 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
+    implementation("org.eclipse.jetty:jetty-server:12.1.1")
+
+    runtimeOnly("ch.qos.logback:logback-classic:1.5.18")
+    // this jar will cause access logs to be emitted to stdout.
+    implementation("ch.qos.logback.access:logback-access-jetty12:2.0.6")
+
+
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
